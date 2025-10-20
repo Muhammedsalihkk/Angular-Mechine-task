@@ -1,0 +1,182 @@
+<div class="register-container">
+  <div class="register-card">
+    <h1 class="register-title">Register</h1>
+    <p class="register-subtitle">Please fill in the information below to register</p>
+
+    <form class="register-form" #registerFormRef="ngForm" (ngSubmit)="onSubmit(registerFormRef)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName" class="form-label">First name</label>
+          <input 
+            type="text"
+            id="firstName"
+            class="form-input"
+            placeholder="Enter your first name"
+            [(ngModel)]="formData.firstName"
+            name="firstName"
+            #firstName="ngModel"
+            required
+            minlength="5"
+            [class.error]="firstName.invalid && (firstName.dirty || firstName.touched || isSubmitted)">
+          <span class="error-message" *ngIf="firstName.invalid && (firstName.dirty || firstName.touched || isSubmitted)">
+            <span *ngIf="firstName.errors?.['required']">First name is required</span>
+            <span *ngIf="firstName.errors?.['minlength']">First name must be at least 5 characters</span>
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="lastName" class="form-label">Last name</label>
+          <input 
+            type="text"
+            id="lastName"
+            class="form-input"
+            placeholder="Enter your last name"
+            [(ngModel)]="formData.lastName"
+            name="lastName"
+            #lastName="ngModel"
+            required
+            maxlength="10"
+            [class.error]="lastName.invalid && (lastName.dirty || lastName.touched || isSubmitted)">
+          <span class="error-message" *ngIf="lastName.invalid && (lastName.dirty || lastName.touched || isSubmitted)">
+            <span *ngIf="lastName.errors?.['required']">Last name is required</span>
+            <span *ngIf="lastName.errors?.['minlength']">Last name maximum  10 characters</span>
+          </span>
+        </div>
+      </div>
+
+       <div class="form-group">
+    <label for="age" class="form-label">Age</label>
+    <input 
+      type="number"
+      id="age"
+      class="form-input"
+      placeholder="Enter your age"
+      [(ngModel)]="formData.age"
+      name="age"
+      #age="ngModel"
+      required
+      min="17"
+      max="20"
+      [class.error]="age.invalid && (age.dirty || age.touched || isSubmitted)">
+    <span class="error-message" *ngIf="age.invalid && (age.dirty || age.touched || isSubmitted)">
+      <span *ngIf="age.errors?.['required']">Age is required</span>
+      <span *ngIf="age.errors?.['min']">Age must be at least 17</span>
+      <span *ngIf="age.errors?.['max']">Age must be 20 or below</span>
+    </span>
+  </div>
+
+      <div class="form-group">
+        <label class="form-label">Gender</label>
+        <div class="radio-group">
+          <label class="radio-label">
+            <input 
+              type="radio"
+              name="gender"
+              value="male"
+              [(ngModel)]="formData.gender"
+              #gender="ngModel"
+              required>
+            <span class="radio-custom"></span>
+            <span class="radio-text">Male</span>
+          </label>
+
+          <label class="radio-label">
+            <input 
+              type="radio"
+              name="gender"
+              value="female"
+              [(ngModel)]="formData.gender">
+            <span class="radio-custom"></span>
+            <span class="radio-text">Female</span>
+          </label>
+
+          <label class="radio-label">
+            <input 
+              type="radio"
+              name="gender"
+              value="prefer-not-to-say"
+              [(ngModel)]="formData.gender">
+            <span class="radio-custom"></span>
+            <span class="radio-text">Prefer Not to Say</span>
+          </label>
+        </div>
+        <span class="error-message" *ngIf="gender.invalid && (gender.dirty || gender.touched || isSubmitted)">
+          Please select a gender
+        </span>
+      </div>
+
+  <div class="form-group">
+    <label for="password" class="form-label">Password</label>
+    <input 
+      type="password"
+      id="password"
+      class="form-input"
+      placeholder="Enter your password"
+      [(ngModel)]="formData.password"
+      name="password"
+      #password="ngModel"
+      required
+      minlength="8"
+  pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"
+      [class.error]="password.invalid && (password.dirty || password.touched || isSubmitted)">
+    <span class="error-message" *ngIf="password.invalid && (password.dirty || password.touched || isSubmitted)">
+      <span *ngIf="password.errors?.['required']">Password is required</span>
+      <span *ngIf="password.errors?.['minlength']">Password must be at least 8 characters</span>
+      <span *ngIf="password.errors?.['pattern']">Password must contain uppercase lowercase, number, and special character</span>
+    </span>
+  </div>
+  <div class="form-group">
+  <label for="confirmPassword" class="form-label">Confirm Password </label>
+  <input 
+    type="password"
+    id="confirmPassword"
+    class="form-input"
+    placeholder="Confirm your password"
+    [(ngModel)]="formData.confirmPassword"
+    name="confirmPassword"
+    #confirmPassword="ngModel"
+    required
+    [class.error]="(confirmPassword.invalid || formData.password !== formData.confirmPassword) && (confirmPassword.dirty || confirmPassword.touched || isSubmitted)">
+  
+  <span class="error-message" *ngIf="(confirmPassword.invalid || formData.password !== formData.confirmPassword) && (confirmPassword.dirty || confirmPassword.touched || isSubmitted)">
+    <span *ngIf="confirmPassword.errors?.['required']">Please confirm your password</span>
+    <span *ngIf="formData.password !== formData.confirmPassword && !confirmPassword.errors?.['required']">
+      Passwords do not match
+    </span>
+  </span>
+</div>
+
+
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input 
+            type="checkbox"
+            [(ngModel)]="formData.agreeTerms"
+            name="agreeTerms"
+            #agreeTerms="ngModel"
+            required>
+          <span class="checkbox-custom"></span>
+          <span class="checkbox-text">
+            I agree with <a href="#" class="terms-link" (click)="$event.preventDefault()">terms and conditions</a>
+          </span>
+        </label>
+        <span class="error-message" *ngIf="agreeTerms.invalid && (agreeTerms.dirty || agreeTerms.touched || isSubmitted)">
+          You must agree to the terms and conditions
+        </span>
+      </div>
+
+ <button 
+  type="submit" 
+  class="register-button" 
+  [disabled]="!registerFormRef.form.valid"
+>
+  Register
+</button>
+
+      <div class="success-message" *ngIf="isSubmitted && registerFormRef.valid">
+        Registration successful!
+      </div>
+
+    </form>
+  </div>
+</div>
